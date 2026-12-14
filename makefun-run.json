@@ -1,9 +1,0 @@
-{
-  "version": "1.0",
-  "prompt": "Build the best token launch radar with sealed DefiLlama snapshot, implied valuation, and farming plan dashboard",
-  "prompt_type": "typed",
-  "harness": "custom-agent",
-  "provider": "anthropic",
-  "model": "claude-3-7-sonnet",
-  "effort": "high"
-}

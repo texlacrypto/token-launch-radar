@@ -5,3 +5,8 @@ node_modules/
 *.zip
 .makefun/keypairs/
 transcripts.tar.gz
+snapshot.json
+session.json
+system_prompt.txt
+create-screenshots.js
+makefun-run.json
