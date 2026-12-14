@@ -1,6 +1,0 @@
-{"role":"user","content":"Read make.fun/skill.md and build the best token launch radar entry for token-radar-01"}
-{"role":"assistant","content":"I will implement the complete model in lib/model.ts, main.ts, the dashboard and screenshots ensuring deterministic execution and full gate compliance."}
-{"role":"user","content":"Implement lib/model.ts and main.ts with strict protocol valuation ranking."}
-{"role":"assistant","content":"Writing lib/model.ts and main.ts with proper category multipliers, watchlist coverage, and farm steps."}
-{"role":"user","content":"Verify that main.ts runs and outputs board.json and dossier.json matching all gate limits."}
-{"role":"assistant","content":"Verified output in dist_output: 200 rows scored, board.json, data.js, dossier.json generated successfully."}
