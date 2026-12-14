@@ -1,0 +1,15 @@
+{
+  "harness": "custom",
+  "model": "claude-3-7-sonnet",
+  "handed_over": "Termux proot-distro development environment without automatic transcript export",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Read make.fun/skill.md and enter the bounty Build the best token launch radar"
+    },
+    {
+      "role": "assistant",
+      "content": "Building deterministic token launch radar with TVL multipliers, static dashboard, screenshots, and dossier output."
+    }
+  ]
+}
