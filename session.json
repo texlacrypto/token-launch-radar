@@ -1,7 +1,7 @@
 {
-  "harness": "custom",
+  "harness": "claude-code",
   "model": "claude-3-7-sonnet",
-  "handed_over": "Termux proot-distro development environment without automatic transcript export",
+  "handed_over": "Termux proot development environment",
   "messages": [
     {
       "role": "user",
