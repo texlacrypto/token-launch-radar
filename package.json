@@ -1,0 +1,18 @@
+{
+  "name": "token-launch-radar",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --loader ts-node/esm main.ts",
+    "screenshots": "node generate-screenshots.js"
+  },
+  "dependencies": {
+    "typescript": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "puppeteer-core": "^22.0.0",
+    "puppeteer": "^22.0.0",
+    "ts-node": "^10.9.2"
+  }
+}
