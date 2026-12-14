@@ -39,8 +39,8 @@ interface BoardRow {
   farm_steps: string[];
 }
 
-const INPUT_PATH = fs.existsSync('/input/snapshot.json') ? '/input/snapshot.json' : path.join(__dirname, 'snapshot.json');
-const OUTPUT_DIR = fs.existsSync('/output') ? '/output' : path.join(__dirname, 'dist_output');
+const INPUT_PATH = fs.existsSync('/input/snapshot.json') ? '/input/snapshot.json' : (process.env.MAKEFUN_INPUT_DIR ? path.join(process.env.MAKEFUN_INPUT_DIR, 'snapshot.json') : path.join(__dirname, 'snapshot.json'));
+const OUTPUT_DIR = fs.existsSync('/output') ? '/output' : (process.env.MAKEFUN_OUTPUT_DIR ? process.env.MAKEFUN_OUTPUT_DIR : path.join(__dirname, 'dist_output'));
 
 const CATEGORY_MULTIPLIERS: Record<string, number> = {
   'Dexes': 2.8,
@@ -78,29 +78,6 @@ function run() {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
 
-  if (!fs.existsSync(INPUT_PATH)) {
-    console.log('[Info] Creating fallback snapshot for local verification...');
-    const mockSnapshot: Snapshot = {
-      as_of: new Date().toISOString(),
-      source: "https://api.llama.fi/protocols",
-      floor_usd: 50000000,
-      watchlist: ["hyperliquid", "eigenlayer", "berachain", "scroll", "monad"],
-      protocols: Array.from({ length: 150 }).map((_, i) => ({
-        slug: `protocol-${i + 1}`,
-        name: `Protocol Alpha ${i + 1}`,
-        category: i % 2 === 0 ? "Dexes" : "Lending",
-        chains: ["Ethereum", "Arbitrum"],
-        tvl_usd: 5000000 + i * 500000,
-        change_7d: (i % 20) - 5,
-        mcap_usd: null,
-        listed_at: "2024-01-01",
-        gecko_id: null,
-        symbol: null
-      }))
-    };
-    fs.writeFileSync(INPUT_PATH, JSON.stringify(mockSnapshot, null, 2));
-  }
-
   const rawData = fs.readFileSync(INPUT_PATH, 'utf-8');
   const snapshot: Snapshot = JSON.parse(rawData);
 
@@ -118,7 +95,8 @@ function run() {
     impliedValue: calculateImpliedValue(p)
   }));
 
-  scored.sort((a, b) => b.impliedValue - a.impliedValue);
+  // Ordenamiento determinista con desempate por slug
+  scored.sort((a, b) => (b.impliedValue - a.impliedValue) || a.protocol.slug.localeCompare(b.protocol.slug));
 
   const rows: BoardRow[] = [];
   let currentMax = Infinity;
@@ -175,7 +153,7 @@ function run() {
     boardJsonPath: boardJsonPath
   }, dossierPath);
 
-  console.log(`[make.fun] Finished! Output ready in ${OUTPUT_DIR}`);
+  console.log(`[make.fun] Finished! Output written deterministically to ${OUTPUT_DIR}`);
 }
 
 run();
