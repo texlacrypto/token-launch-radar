@@ -14,5 +14,6 @@
     "puppeteer-core": "^22.0.0",
     "puppeteer": "^22.0.0",
     "ts-node": "^10.9.2"
-  }
+  },
+  "license": "MIT"
 }
